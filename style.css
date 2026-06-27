@@ -1,0 +1,116 @@
+/* style.css */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background-color: #f4f4f4;
+    display: flex;
+    justify-content: center;
+    padding: px;
+}
+
+.pricing-container {
+    display: flex;
+    gap: 20px;
+    max-width: 1000px;
+}
+
+.pricing-card {
+    background: #fff;
+    border: 1px solid #eaeaea;
+    width: 32%;
+    text-align: center;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+}
+
+/* Gradients for Headers */
+.card-header {
+    padding: 30px 20px;
+    color: white;
+}
+.basic-bg { background: linear-gradient(to right, #00b4db, #0083b0); }
+.expert-bg { background: linear-gradient(to right, #00b4db, #00d2ff); } /* Adjust shades as needed */
+.pro-bg { background: linear-gradient(to right, #00c6ff, #0072ff); }
+
+.icon-placeholder {
+    background: white;
+    color: #00b4db;
+    display: inline-block;
+    padding: 15px;
+    clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%); /* Creates the hexagon */
+    margin-bottom: 15px;
+}
+
+.card-body {
+    padding: 30px 20px;
+    color: #555;
+}
+
+.description {
+    font-size: 14px;
+    margin-bottom: 20px;
+    line-height: 1.5;
+}
+
+hr {
+    border: 0;
+    border-top: 1px solid #eee;
+    margin: 20px 0;
+}
+
+.features {
+    list-style: none;
+    margin-bottom: 20px;
+    font-size: 14px;
+    line-height: 2.5;
+}
+
+.summary {
+    font-size: 14px;
+    color: #333;
+    margin-bottom: 20px;
+}
+
+.price {
+    color: #00b4db;
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+.amount {
+    font-size: 32px;
+    font-weight: bold;
+}
+
+.cart-btn {
+    background: linear-gradient(to right, #00b4db, #00d2ff);
+    color: white;
+    border: none;
+    padding: 12px 30px;
+    font-size: 16px;
+    font-weight: bold;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: opacity 0.3s ease;
+}
+
+.cart-btn:hover {
+    opacity: 0.8;
+}
+
+/* Responsive design for mobile */
+@media (max-width: 768px) {
+    .pricing-container {
+        flex-direction: column;
+        align-items: center;
+    }
+    .pricing-card {
+        width: 100%;
+        max-width: 200px;
+        margin-bottom: 20px;
+    }
+}
