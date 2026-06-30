@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Porto E-Commerce</title>
+    <link rel="stylesheet" href="./index.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="top-notice">
+        <span class="highlight">Get Up to <strong>40% OFF</strong> New-Season Styles</span>
+        <a href="#" class="btn-small">MEN</a>
+        <a href="#" class="btn-small">WOMEN</a>
+        <span class="disclaimer">* Limited time only.</span>
+    </div>
+
+    <div class="top-nav">
+        <div class="container">
+            <div class="top-nav-left">
+                <select>
+                    <option>🇺🇸 ENG</option>
+                    <option>🇫🇷 FRA</option>
+                </select>
+                <select>
+                    <option>USD</option>
+                    <option>EUR</option>
+                </select>
+            </div>
+            <div class="top-nav-right">
+                <span>WELCOME TO PORTO!</span>
+                <a href="#">MY ACCOUNT</a>
+                <a href="#">CONTACT US</a>
+                <a href="#">MY WISHLIST</a>
+                <a href="#">SITE MAP</a>
+                <a href="#">CART</a>
+                <a href="#">LOG IN</a>
+                <div class="social-icons">
+                    <i class="fab fa-facebook-f"></i>
+                    <i class="fab fa-twitter"></i>
+                    <i class="fab fa-instagram"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <header class="header-main">
+        <div class="container">
+            <a href="#" class="logo">
+                PORTO
+                <span>eCommerce</span>
+            </a>
+            
+            <div class="search-container">
+                <input type="text" placeholder="Search...">
+                <select>
+                    <option>All Categories</option>
+                    <option>Fashion</option>
+                    <option>Electronics</option>
+                </select>
+                <button><i class="fas fa-search"></i></button>
+            </div>
+
+            <div class="header-contact">
+                <i class="fa-solid fa-phone" style="color: rgb(0, 0, 0);"></i>
+                <div class="header-contact-text">
+                    <span>CALL US NOW</span>
+                    <strong>+123 5678 890</strong>
+                </div>
+            </div>
+
+            <div class="header-icons">
+                <a href="#"><i class="far fa-user"></i></a>
+                <a href="#"><i class="far fa-heart"></i></a>
+                <a href="#" class="cart-icon">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span class="cart-badge">0</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <div class="feature-bar" style="justify-content: center; gap:250px;">
+    <div class="feature-item"  >
+        <i class="fas fa-shipping-fast"></i>
+        <div class="text-content">
+            <h4>FREE SHIPPING & RETURN</h4>
+            <p>Free shipping on all orders over $99</p>
+        </div>
+    </div>
+    
+    <div class="feature-item">
+        <i class="fas fa-dollar-sign"></i>
+        <div class="text-content">
+            <h4>MONEY BACK GUARANTEE</h4>
+            <p>100% money back guarantee</p>
+        </div>
+    </div>
+    
+    <div class="feature-item">
+        <i class="fas fa-headset"></i>
+        <div class="text-content">
+            <h4>ONLINE SUPPORT 24/7</h4>
+            <p>Lorem ipsum dolor sit amet.</p>
+        </div>
+    </div>
+</div>
+
+    <div class="container main-layout">
+        
+        <aside class="sidebar">
+           <div class="sidebar-menu">
+    <div class="menu-header">BROWSE CATEGORIES</div>
+    <ul>
+        <li class="active"><i class="fas fa-home"></i> Home</li>
+        <li><i class="fas fa-list"></i> Categories <span class="arrow">></span></li>
+        <li><i class="fas fa-shopping-cart"></i> Products <span class="arrow">></span></li>
+        <li><i class="fas fa-envelope"></i> Pages <span class="arrow">></span></li>
+        <li><i class="fas fa-blog"></i> Blog</li>
+        <li><i class="fas fa-user"></i> About Us</li>
+        <li><i class="fas fa-gift"></i> Special Offer!</li>
+        <li><i class="fas fa-star"></i> Buy Porto! <span class="badge">HOT</span></li>
+    </ul>
+</div>
+
+  <div class="promo-widget">
+    <div class="sale-badge">
+        <span class="sale-text">SALE</span>
+        <span class="item-text">MANY ITEM</span>
+    </div>
+    
+    <div class="offer-details">
+        <span class="up-to">UP TO</span>
+        <h2 class="percent">50% <span class="off">OFF</span></h2>
+    </div>
+    
+    <p class="description">Bags, Clothing, T-Shirts, Shoes, Watches and much more..</p>
+    
+    <button class="view-sale-btn">VIEW SALE</button>
+</div>
+
+           <div class="newsletter-widget">
+    <h3>SUBSCRIBE NEWSLETTER</h3>
+    <p>Get all the latest information on Events, Sales and Offers.</p>
+    
+    <div class="input-container">
+        <img src="leter.png" alt="icon" class="input-icon">
+        <input type="email" placeholder="Email address">
+    </div>
+    
+    <button type="submit">SUBSCRIBE</button>
+</div>
+
+            <div class="testimonial-widget" style="border-color: #0088cc; border: 3px solid #0088cc;">
+                <div class="testimonial-author">
+                    <img src="./joe keerey.webp" alt="John Smith">
+                    <div>
+                        <h5>John Smith</h5>
+                        <span>CEO & Founder</span>
+                    </div>
+                </div>
+                <div class="testimonial-text">
+                    <i class="fas fa-quote-left" style="color:var(--primary-color); margin-right:5px;"></i>
+                    Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cras non placerat mi.
+                </div>
+            </div>
+            <div class="post-widget">
+    <div class="date-container">
+        <span class="day">29</span>
+        <span class="month">JUN</span>
+    </div>
+    <img src="./girl sitting.avif" alt="Blog Post">
+    <h4>Post Format Standard</h4>
+    <p>Leap into electronic typesetting...</p>
+    <a href="#">read more</a>
+      </div>
+ </aside>
+        <main class="main-content">
+            
+            <div class="hero-slider">
+                <div class="hero-content">
+                    <h3>Find the Boundaries. Push Through!</h3>
+                    <h1>Summer Sale</h1>
+                    <h2>70% OFF</h2>
+                    <div class="hero-action">
+                        <div class="price-tag">
+                            <span>STARTING AT <strong>$199<sup>99</sup></strong></span>
+                        </div>
+                        <button class="btn-dark" style="background-color: black; color: white;">SHOP NOW!</button>
+                    </div>
+                </div>
+                <img src="./main girl-Photoroom.png" alt="Model" class="hero-image">
+                
+                <div class="slider-dots">
+                    <span class="active"></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+
+            <div class="promo-banners-small">
+                <div class="promo-box">
+                    <h4>Porto Watches</h4>
+                    <h4 style="font-size: 24px; font-weight:800; color:var(--primary-color);"><span style="color:#777; font-size:16px; text-decoration:line-through;">20%</span> 30%<span style="font-size:14px;">OFF</span></h4>
+                    <a href="#">SHOP NOW</a>
+                    <img src="./vevk00620_1-Photoroom.png" alt="Watch">
+                </div>
+                <div class="promo-box">
+                    <div class="content-z">
+                        <h4 style="font-weight: 800; font-size:20px;">DEAL PROMOS</h4>
+                        <p style="color:#777; font-size:13px;">STARTING AT $99</p>
+                        <a href="#">SHOP NOW</a>
+                    </div>
+                </div>
+                <div class="promo-box">
+                    <h4>Handbags</h4>
+                    <p style="color:#ff5b5b; font-size:13px; font-weight:600;">STARTING AT $99</p>
+                    <a href="#">SHOP NOW</a>
+                    <img src="./bage 2-Photoroom.png" alt="Bag">
+                </div>
+            </div>
+
+            <div class="section-header">
+                <h3>FEATURED PRODUCTS</h3>
+            </div>
+            <div class="product-grid">
+                <div class="product-card">
+                    <div class="product-image">
+                        <span class="product-label">HOT</span>
+                        <span class="product-label sale">-20%</span>
+                        <img src="./headphone-Photoroom.png" alt="Headset">
+                    </div>
+                    <div class="product-category">
+                        <span>CATEGORY</span>
+                        <i class="far fa-heart"></i>
+                    </div>
+                    <div class="product-title">Black Gray Headset</div>
+                    <div class="product-rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <div class="product-price">$9.00</div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="./power bank-Photoroom.png" alt="Battery">
+                    </div>
+                    <div class="product-category">
+                        <span>CATEGORY</span>
+                        <i class="far fa-heart"></i>
+                    </div>
+                    <div class="product-title">Battery Charger</div>
+                    <div class="product-rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <div class="product-price">$9.00</div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">
+                        <span class="product-label">HOT</span>
+                        <span class="product-label sale">-20%</span>
+                        <img src="./2_27d3bfe8-3fb9-49d8-818c-411ac64875a6-Photoroom.png" alt="Bag">
+                    </div>
+                    <div class="product-category">
+                        <span>CATEGORY</span>
+                        <i class="far fa-heart"></i>
+                    </div>
+                    <div class="product-title">Brown Bag</div>
+                    <div class="product-rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <div class="product-price">$9.00</div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">
+                        <span class="product-label">HOT</span>
+                        <img src="./bag simple-Photoroom (1).png" alt="Briefcase">
+                    </div>
+                    <div class="product-category">
+                        <span>CATEGORY</span>
+                        <i class="far fa-heart"></i>
+                    </div>
+                    <div class="product-title">Casual Note Bag</div>
+                    <div class="product-rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <div class="product-price">$9.00</div>
+                </div>
+            </div>
+
+            <div class="brands-carousel">
+                <h2 style="font-family: serif; color:#888; font-weight:normal;">DAVID SMITH</h2>
+                <h2 style="font-family: sans-serif; color:#555; font-weight:900;">RJ RON JONES</h2>
+                <h2 style="font-family: sans-serif; color:#777;">GOLDENGRID.</h2>
+                <h2 style="font-family: sans-serif; color:#444; font-weight:800; display:flex; align-items:center; gap:5px;"><span style="background:#444; color:#fff; padding:2px; font-size:10px;">CTM</span> CLIMB THE MOUNTAIN</h2>
+                <h2 style="font-family: sans-serif; color:#888; font-weight:300;">GOLDEN</h2>
+            </div>
+
+            <div class="split-products" style="padding:auto; width:700px;">
+                <div>
+                    <h3 class="widget-title" style="border-bottom: 1px solid var(--border-color); padding-bottom:10px;">TOP RATED PRODUCTS</h3>
+                    <div class="mini-product">
+                        <img src="./camera-Photoroom.png" alt="Camera">
+                        <div class="mini-product-info">
+                            <h5>Porto Extended Camera</h5>
+                            <div class="product-rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                            <div class="product-price" style="font-size:14px;">$49.00</div>
+                        </div>
+                    </div>
+                    <div class="mini-product">
+                        <img src="./bage4-Photoroom.png" alt="Backpack">
+                        <div class="mini-product-info">
+                            <h5>Blue BackPack</h5>
+                            <div class="product-rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                            <div class="product-price" style="font-size:14px;">$49.00</div>
+                        </div>
+                    </div>
+                    <div class="mini-product">
+                        <img src="./shoes-Photoroom.png" alt="Shoes">
+                        <div class="mini-product-info">
+                            <h5>Casual Blue Shoes</h5>
+                            <div class="product-rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                            <div class="product-price" style="font-size:14px;">$49.00</div>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="widget-title" style="border-bottom: 1px solid var(--border-color); padding-bottom:10px;">BEST SELLING PRODUCTS</h3>
+                    <div class="mini-product">
+                        <img src="./power bank-Photoroom.png" alt="Battery">
+                        <div class="mini-product-info">
+                            <h5>Battery Charger</h5>
+                            <div class="product-rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                            <div class="product-price" style="font-size:14px;">$49.00</div>
+                        </div>
+                    </div>
+                    <div class="mini-product">
+                        <img src="./Mouse-Photoroom.png" alt="Mouse">
+                        <div class="mini-product-info">
+                            <h5>Computer Mouse</h5>
+                            <div class="product-rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                            <div class="product-price" style="font-size:14px;">$49.00</div>
+                        </div>
+                    </div>
+                    <div class="mini-product">
+                        <img src="./bage 3-Photoroom.png" alt="Bag">
+                        <div class="mini-product-info">
+                            <h5>Casual Note Bag</h5>
+                            <div class="product-rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                            <div class="product-price" style="font-size:14px;">$49.00</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bottom-info-icons" style="height: auto;">
+                <div class="bottom-icon-box">
+                    <i class="fas fa-headset"></i>
+                    <h4>CUSTOMER SUPPORT</h4>
+                    <span style="display:block; font-size:12px; font-weight:700; color:var(--dark-color); margin-bottom:10px;">Need Assistance?</span>
+                    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Duis nec vestibulum magna, et dapibus.</p>
+                </div>
+                <div class="bottom-icon-box">
+                    <i class="far fa-credit-card"></i>
+                    <h4>SECURED PAYMENT</h4>
+                    <span style="display:block; font-size:12px; font-weight:700; color:var(--dark-color); margin-bottom:10px;">Safe & Fast</span>
+                    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Duis nec vestibulum magna, et dapibus.</p>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="pre-footer-banner">
+                Get in touch
+            </div>
+            
+            <div class="footer-widgets">
+                <div class="footer-widget">
+                    <h4>ABOUT US</h4>
+                    <a href="#" class="footer-logo">
+                        PORTO
+                        <span>eCommerce</span>
+                    </a>
+                    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Duis nec vestibulum magna, et dapibus lacus. Duis nec vestibulum magna, et dapibus lacus.</p>
+                    <a href="#" style="color:#fff; font-weight:700; font-size:12px;">read more...</a>
+                </div>
+
+                <div class="footer-widget">
+                    <h4>CONTACT INFO</h4>
+                    <ul class="contact-info">
+                        <li>
+                            <strong>ADDRESS:</strong> 
+                            <span>123 Street Name, City, England</span>
+                        </li>
+                        <li>
+                            <strong>PHONE:</strong> 
+                            <span>(123) 456-7890</span>
+                        </li>
+                        <li>
+                            <strong>EMAIL:</strong> 
+                            <span>mail@example.com</span>
+                        </li>
+                        <li>
+                            <strong>WORKING DAYS/HOURS:</strong> 
+                            <span>Mon - Sun / 9:00 AM - 8:00 PM</span>
+                        </li>
+                    </ul>
+                    <div class="footer-socials">
+                        <i class="fab fa-facebook-f"></i>
+                        <i class="fab fa-twitter"></i>
+                        <i class="fab fa-linkedin-in"></i>
+                    </div>
+                </div>
+
+                <div class="footer-widget">
+                    <h4>CUSTOMER SERVICE</h4>
+                    <ul>
+                        <li><a href="#">Help & FAQs</a></li>
+                        <li><a href="#">Order Tracking</a></li>
+                        <li><a href="#">Shipping & Delivery</a></li>
+                        <li><a href="#">Orders History</a></li>
+                        <li><a href="#">Advanced Search</a></li>
+                        <li><a href="#">My Account</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Corporate Sales</a></li>
+                        <li><a href="#">Privacy</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-widget">
+                    <h4>POPULAR TAGS</h4>
+                    <div class="tags-list">
+                        <a href="#">Bag</a>
+                        <a href="#">Black</a>
+                        <a href="#">Blue</a>
+                        <a href="#">Clothes</a>
+                        <a href="#">Fashion</a>
+                        <a href="#">Hub</a>
+                        <a href="#">Jean</a>
+                        <a href="#">Shirt</a>
+                        <a href="#">Skirt</a>
+                        <a href="#">Sports</a>
+                        <a href="#">Sweater</a>
+                        <a href="#">Winter</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <div class="copyright">
+                    © Porto eCommerce. 2021. All Rights Reserved
+                </div>
+                <div class="payment-icons">
+                    <i class="fab fa-cc-visa"></i>
+                    <i class="fab fa-cc-paypal"></i>
+                    <i class="fab fa-cc-stripe"></i>
+                    <i class="fas fa-check-circle" style="font-size:16px; margin-top:4px;"></i>
+                </div>
+            </div>
+        </div>
+    </footer>
+    
+     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+</body>
+</html>
