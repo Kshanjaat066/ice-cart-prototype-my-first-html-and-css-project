@@ -1,0 +1,606 @@
+/* ==============================
+   1. CSS Reset & Global Base
+   ============================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+}
+
+body {
+    background-color: #000;
+    color: #fff;
+    overflow-x: hidden; /* Prevents horizontal scrolling from overlapping elements */
+}
+
+/* ==============================
+   2. HERO SECTION
+   ============================== */
+.hero-container {
+    position: relative;
+    width: 100vw;       /* Forces full screen width */
+    max-width: 100%;    /* Prevents horizontal overflow */
+    height: 100vh;
+    min-height: 700px;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.4) 60%, rgba(0, 0, 0, 0.9) 100%), 
+                url('./3b888ae33caddd009ea0262a6dace304.jpg');
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+header {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 24px 5%;
+}
+
+.logo {
+    color: #e50914;
+    font-size: 2.5rem;
+    font-weight: 900;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.header-controls {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+}
+
+.lang-select-wrapper { position: relative; }
+
+.lang-select {
+    appearance: none;
+    background: rgba(0, 0, 0, 0.6);
+    color: white;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    padding: 0 30px 0 30px; /* Removed top/bottom padding since we are using height */
+    border-radius: 4px;
+    font-size: 0.9rem;
+    cursor: pointer;
+    height: 34px;           /* Forces the exact height */
+}
+
+
+
+.lang-select-wrapper::before {
+    content: '🌐';
+    position: absolute;
+    left: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 0.9rem;
+    pointer-events: none;
+}
+
+.lang-select-wrapper::after {
+    content: '▼';
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 0.6rem;
+    pointer-events: none;
+}
+
+.btn-signin {
+    background-color: #e50914;
+    color: white;
+    text-decoration: none;
+    padding: 0 17px;        /* Removed top/bottom padding since we are using height */
+    border-radius: 4px;
+    font-weight: 500;
+    font-size: 0.9rem;
+    transition: background-color 0.2s;
+    height: 34px;           /* Forces the exact height to match */
+    display: flex;          /* Allows perfect vertical centering */
+    align-items: center;    /* Centers text vertically */
+    justify-content: center;/* Centers text horizontally */
+}
+
+.btn-signin:hover { background-color: #c11119; }
+
+.hero-content {
+    position: relative;
+    z-index: 10;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 0 5%;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+h1 {
+    font-size: 3rem;
+    font-weight: 900;
+    margin-bottom: 1rem;
+    line-height: 1.2;
+}
+
+.subtitle {
+    font-size: 1.5rem;
+    margin-bottom: 1.5rem;
+    font-weight: 400;
+}
+
+.cta-msg {
+    font-size: 1.25rem;
+    margin-bottom: 1.2rem;
+    font-weight: 400;
+    line-height: 1.5;
+}
+
+/* Email Form */
+.email-form {
+    display: flex;
+    gap: 8px;
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.email-form input {
+    flex-grow: 1;
+    padding: 16px 20px;
+    background: rgba(22, 22, 22, 0.7);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 4px;
+    color: white;
+    font-size: 1rem;
+    outline: none;
+}
+
+.email-form input::placeholder { color: rgba(255, 255, 255, 0.7); }
+.email-form input:focus { border: 1px solid white; }
+
+.email-form button {
+    padding: 12px 24px;
+    background-color: #e50914;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-size: 1.5rem;
+    font-weight: 500;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: background-color 0.2s;
+}
+
+.email-form button:hover { background-color: #c11119; }
+
+/* Bottom Curve */
+.bottom-curve {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 100px;
+    z-index: 5;
+    background: radial-gradient(50% 100% at 50% 100%, rgba(229, 9, 20, 0.2) 0%, transparent 100%);
+}
+
+.bottom-curve::after {
+    content: '';
+    position: absolute;
+    bottom: -50px;
+    left: -5%;
+    width: 110%;
+    height: 100px;
+    border-top: 4px solid #e50914;
+    border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+    background-color: black;
+    box-shadow: 0 -20px 50px rgba(229, 9, 20, 0.3);
+}
+
+/* ==============================
+   3. TRENDING NOW SECTION
+   ============================== */
+.trending-section {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 60px 5% 40px 5%;
+    position: relative;
+}
+
+.section-title {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 20px;
+    letter-spacing: 0.5px;
+}
+
+.carousel-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.carousel {
+    display: flex;
+    gap: 50px; 
+    overflow-x: auto;
+    padding: 20px 0 20px 40px; 
+    scroll-behavior: smooth;
+    -ms-overflow-style: none;
+    scrollbar-width: none; 
+}
+
+.carousel::-webkit-scrollbar { display: none; }
+
+.movie-card {
+    position: relative;
+    min-width: 160px;
+    height: 220px;
+    flex-shrink: 0;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+.movie-card:hover { transform: scale(1.05); }
+
+.movie-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+}
+
+.netflix-n {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    width: 16px;
+    height: auto;
+    z-index: 10;
+}
+
+.rank-number {
+    position: absolute;
+    bottom: -15px;
+    left: -35px;
+    font-size: 140px;
+    font-weight: 900;
+    color: #000;
+    -webkit-text-stroke: 3px #fff;
+    line-height: 0.8;
+    font-family: 'Arial Black', Impact, sans-serif;
+    z-index: 5;
+    pointer-events: none;
+}
+
+.nav-arrow {
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(20, 20, 20, 0.7);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: white;
+    font-size: 1.5rem;
+    width: 40px;
+    height: 100px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    border-radius: 8px 0 0 8px;
+    z-index: 20;
+    backdrop-filter: blur(4px);
+}
+
+.nav-arrow:hover {
+    background: rgba(20, 20, 20, 0.9);
+    font-size: 1.8rem;
+}
+
+/* ==============================
+   4. REASONS TO JOIN SECTION
+   ============================== */
+.reasons-section-wrapper {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    padding: 40px 5%; /* Replaced global body padding with wrapper padding */
+}
+
+.reasons-container {
+    width: 100%;
+    max-width: 1000px; /* OPTIMIZED: Reduced from 1100px */
+    margin: 0 auto;
+    padding: 40px 5%;
+}
+
+.cards-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+}
+
+.reason-card {
+    background: linear-gradient(135deg, #20203a 0%, #11111d 100%);
+    border-radius: 16px;
+    padding: 20px 20px 60px 20px; /* OPTIMIZED: Reduced padding */
+    position: relative;
+    min-height: 180px; /* OPTIMIZED: Reduced from 220px */
+    display: flex;
+    flex-direction: column;
+}
+
+.reason-card h3 {
+    font-size: 1.15rem; /* OPTIMIZED: Slightly smaller */
+    font-weight: 600;
+    margin-bottom: 10px;
+    letter-spacing: 0.3px;
+}
+
+.reason-card p {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.95rem; /* OPTIMIZED */
+    line-height: 1.4;
+}
+
+.card-icon {
+    position: absolute;
+    bottom: 15px; /* Adjusted for smaller padding */
+    right: 15px;
+    width: 50px; /* OPTIMIZED: Smaller icon */
+    height: 50px;
+}
+
+/* ==============================
+   5. FAQ SECTION
+   ============================== */
+.faq-section-wrapper {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    padding: 40px 5%;
+}
+
+.faq-container {
+    width: 100%;
+    max-width: 1000px; /* OPTIMIZED: Reduced width to match reasons section */
+    margin: 0 auto;
+    padding: 40px 5%;
+
+}
+
+.faq-title {
+    font-size: 1.5rem;
+    font-weight: 500;
+    margin-bottom: 24px;
+    letter-spacing: 0.5px;
+}
+
+.faq-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.faq-item {
+    display: flex;
+    flex-direction: column;
+}
+
+.faq-question {
+    width: 100%;
+    background-color: #2d2d2d;
+    color: white;
+    border: none;
+    padding: 20px; /* OPTIMIZED: Reduced padding */
+    font-size: 1.25rem; /* OPTIMIZED: Reduced from 1.5rem */
+    text-align: left;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    transition: background-color 0.25s ease;
+}
+
+.faq-question:hover { background-color: #414141; }
+
+.faq-icon {
+    width: 30px; /* OPTIMIZED: Slightly smaller cross */
+    height: 30px;
+    fill: white;
+    transition: transform 0.25s ease;
+}
+
+.faq-question.active .faq-icon { transform: rotate(45deg); }
+
+.faq-answer {
+    max-height: 0;
+    overflow: hidden;
+    background-color: #2d2d2d;
+    transition: max-height 0.25s cubic-bezier(0.5, 0, 0.1, 1), padding 0.25s ease;
+    margin-top: 2px;
+}
+
+.faq-answer span {
+    display: block;
+    padding: 20px; /* OPTIMIZED: Matches question padding */
+    font-size: 1.15rem; /* OPTIMIZED: Smaller text */
+    line-height: 1.5;
+}
+
+/* ==============================
+   6. FOOTER SECTION
+   ============================== */
+.footer-wrapper {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px 5% 50px 5%;
+}
+.container{ width: 100%;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 40px 5%;
+
+}
+.footer-container {
+    width: 100%;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 40px 5%;
+}
+
+.bottom-cta {
+    text-align: center;
+    margin-bottom: 60px;
+    padding: 20px 0;
+}
+
+.cta-text {
+    font-size: 1.15rem;
+    font-weight: 400;
+    margin-bottom: 16px;
+    color: #fff;
+}
+
+footer { color: rgba(255, 255, 255, 0.7); }
+
+.contact-number {
+    margin-bottom: 30px;
+    font-size: 1rem;
+}
+
+.contact-number a {
+    color: rgba(255, 255, 255, 0.7);
+    text-decoration: underline;
+}
+
+.footer-links-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 40px;
+}
+
+.footer-links-grid a {
+    color: rgba(255, 255, 255, 0.7);
+    text-decoration: underline;
+    font-size: 0.9rem;
+    display: inline-block;
+}
+
+.footer-links-grid a:hover { color: #ffffff; }
+
+.country-text {
+    font-size: 0.9rem;
+    margin-bottom: 20px;
+}
+
+.recaptcha-text {
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.lang-select-wrapper{
+    display: inline-block;
+    margin-bottom: 24px;
+}
+
+/* ==============================
+   7. RESPONSIVE QUERIES
+   ============================== */
+@media (max-width: 768px) {
+    h1 { font-size: 2rem; }
+    .subtitle { font-size: 1.1rem; }
+    .cta-msg { font-size: 1.1rem; }
+    .email-form { flex-direction: column; align-items: center; }
+    .email-form input, .email-form button { width: 100%; }
+    .email-form button { justify-content: center; }
+    
+    .movie-card { min-width: 130px; height: 180px; }
+    .carousel { gap: 40px; }
+    .rank-number { font-size: 110px; left: -25px; }
+
+    .cards-grid { grid-template-columns: 1fr; }
+    
+    .faq-title { font-size: 1.25rem; }
+    .faq-question { font-size: 1.125rem; }
+    .faq-answer span { font-size: 1rem; }
+    
+    .footer-links-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 480px) {
+    .footer-links-grid { grid-template-columns: 1fr; }
+}
+/* ==============================
+   MOBILE SPECIFIC FIXES (480px and below)
+   ============================== */
+@media (max-width: 480px) {
+    /* 1. Shrink the logo */
+    .logo {
+        font-size: 1.5rem; 
+    }
+
+    /* 2. Bring the buttons closer together */
+    .header-controls {
+        gap: 8px; 
+    }
+
+    /* 3. Shrink the language selector */
+    .lang-select {
+        padding: 4px 20px 4px 25px; 
+        font-size: 0.8rem;
+    }
+
+    /* 4. Fix the Sign In button so it stops wrapping */
+    .btn-signin {
+        padding: 5px 12px;
+        font-size: 0.8rem;
+        white-space: nowrap; /* This stops "Sign In" from breaking onto two lines */
+    }
+
+    /* 5. Scale down the giant hero text so it fits nicer */
+    h1 {
+        font-size: 1.8rem;
+    }
+    .subtitle {
+        font-size: 1rem;
+    }
+    .cta-msg {
+        font-size: 1rem;
+    }
+}
+@media (max-width: 480px) {
+    /* ... your other mobile CSS ... */
+
+    .lang-select {
+        padding: 0 20px 0 25px; 
+        font-size: 0.8rem;
+        height: 30px; /* Slightly smaller height for mobile */
+    }
+
+    .btn-signin {
+        padding: 0 12px;
+        font-size: 0.8rem;
+        white-space: nowrap; 
+        height: 30px; /* Matches the language button height */
+    }
+}
