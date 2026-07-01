@@ -1,0 +1,2144 @@
+/* --- Base & Reset --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Jost', sans-serif;
+    background-color: #37517e; /* Main dark blue background */
+    color: #fff;
+}
+
+a {
+    text-decoration: none;
+    color: #fff;
+}
+
+.container {
+    width: 100%;
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* --- Header / Navbar Styles --- */
+.header {
+    background-color: #37517e;
+    padding: 15px 0;
+}
+
+.header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1140px;
+    margin:0 auto;
+    padding: 0 15px; 
+}
+
+.logo {
+    font-size: 30px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    color: #fff;
+    text-decoration: none;
+    text-transform: uppercase;
+}
+
+.navbar {
+    display: flex;
+    align-items: center;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    margin:0;
+    padding: 0;
+}
+
+.nav-links li {
+    position: relative;
+}
+
+.nav-links a {
+    display: block;
+    color: #fff;
+    text-decoration: none;
+    padding: 10px 0 10px 30px;
+    font-size: 15px;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.nav-links a:hover, .nav-links a.active {
+    color: #47b2e4; /* Light blue accent */
+}
+
+.nav-links a i {
+    font-size: 12px;
+    margin-left: 5px;
+}
+
+/* Button Base Styles */
+.btn-get-started {
+    margin-left: 30px;
+    padding: 8px 25px;
+    border-radius: 50px;
+    background: #47b2e4;
+    text-decoration: none;
+    color: #fff;
+    font-weight: 500;
+    font-size: 14px;
+    transition: 0.3s;
+    border: 2px solid #47b2e4;
+}
+
+.btn-get-started:hover {
+    background-color: #47b2e4;
+    color: #209dd8;
+}
+
+/* --- Hero Section Styles --- */
+.hero {
+    padding: 80px 0 120px 0;
+}
+
+.hero .container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.hero-content {
+    width: 50%;
+    padding-right: 20px;
+}
+
+.hero-content h1 {
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 56px;
+    color: #fff;
+    margin-bottom: 15px;
+}
+
+.hero-content h2 {
+    color: rgba(255, 255, 255, 0.6); /* Semi-transparent white */
+    margin-bottom: 50px;
+    font-size: 24px;
+    font-weight: 400;
+    line-height: 1.4;
+}
+
+.hero-buttons {
+    display: flex;
+    align-items: center;
+}
+
+.btn-watch-video {
+    margin-left: 25px;
+    font-size: 16px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    transition: color 0.3s ease;
+}
+
+.btn-watch-video i {
+    font-size: 32px;
+    margin-right: 8px;
+    transition: color 0.3s ease;
+}
+
+.btn-watch-video:hover, .btn-watch-video:hover i {
+    color: #47b2e4;
+}
+
+/* Image and Animation */
+.hero-image {
+    width: 50%;
+    text-align: center;
+}
+
+.hero-image img {
+    max-width: 100%;
+    height: auto;
+    /* Adds the signature floating effect */
+    animation: up-down 2s ease-in-out infinite alternate-reverse both; 
+}
+
+@keyframes up-down {
+    0% { transform: translateY(10px); }
+    100% { transform: translateY(-10px); }
+}
+
+/* --- Responsive Design --- */
+@media (max-width: 991px) {
+    .hero .container {
+        flex-direction: column;
+        text-align: center;
+    }
+    .hero-content, .hero-image {
+        width: 100%;
+    }
+    .hero-content {
+        margin-bottom: 40px;
+        padding-right: 0;
+    }
+    .hero-buttons {
+        justify-content: center;
+    }
+    .nav-links {
+        display: none; /* Hides nav links on mobile for simplicity */
+    }
+}
+/* =========================================
+   Clients / Logo Slider Section
+   ========================================= */
+.clients {
+  padding: 15px 0;
+  background-color: #f3f5fa; /* Matches the light gray background */
+}
+
+.slider-container {
+  overflow: hidden; /* Hides everything that spills off the screen */
+  width: 100%;
+  margin: 0 auto;
+  max-width: 1140px;
+}
+
+.logo-track {
+  display: flex;
+  align-items: center;
+  /* Width = (Slide width * Total number of slides including duplicates) */
+  /* E.g., 200px * 12 = 2400px */
+  width: calc(200px * 12); 
+  animation: scroll 30s linear infinite;
+}
+
+/* Pause the animation when hovered */
+.logo-track:hover {
+  animation-play-state: paused;
+}
+
+.slide {
+  width: 200px; /* Fixed width for each logo box */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0 30px;
+}
+
+.slide img {
+  max-width: 50%;
+  height: auto;
+  filter: grayscale(100%); /* Keeps the grey look */
+  transition: all 0.3s ease;
+}
+
+.slide img:hover {
+  filter: none; /* Full color when hovered */
+  transform: scale(1.1);
+}
+
+/* The Animation */
+@keyframes scroll {
+  0% { transform: translateX(0); }
+  /* Shift exactly half the total track width (e.g., 200px * 6 unique logos = 1200px) */
+  100% { transform: translateX(calc(-200px * 6)); } 
+}
+
+/* Section Title with the blue/grey underline */
+.section-title {
+    text-align: center;
+    padding-bottom: 30px;
+}
+
+.section-title h2 {
+    font-size: 32px;
+    font-weight: bold;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    padding-bottom: 20px;
+    position: relative;
+    color: #37517e;
+}
+
+.section-title h2::before {
+    content: "";
+    position: absolute;
+    display: block;
+    width: 120px;
+    height: 1px;
+    background: #ddd;
+    bottom: 1px;
+    left: calc(50% - 60px);
+}
+
+.section-title h2::after {
+    content: "";
+    position: absolute;
+    display: block;
+    width: 40px;
+    height: 3px;
+    background: #47b2e4; /* Light blue accent */
+    bottom: 0;
+    left: calc(50% - 20px);
+}
+
+/* About Us Layout */
+.about-content {
+    display: flex;
+    justify-content: space-between;
+    gap: 30px;
+}
+
+.about-col {
+    flex: 1; /* Makes both columns take up equal space */
+}
+
+.about-col p {
+    margin-bottom: 15px;
+    line-height: 1.6;
+}
+
+/* Custom Checkmark List */
+.about-col ul {
+    list-style: none;
+    padding: 0;
+}
+
+.about-col ul li {
+    margin-bottom: 10px;
+    display: flex;
+    align-items: flex-start;
+}
+
+.about-col ul i {
+    color: #47b2e4;
+    font-size: 16px;
+    padding-right: 8px;
+    margin-top: 4px;
+}
+
+/* Read More Button */
+.btn-learn-more {
+    font-family: "Jost", sans-serif;
+    font-weight: 500;
+    font-size: 14px;
+    letter-spacing: 1px;
+    display: inline-block;
+    padding: 12px 32px;
+    border-radius: 4px;
+    transition: 0.3s;
+    line-height: 1;
+    color: #47b2e4;
+    border: 2px solid #47b2e4;
+    margin-top: 15px;
+}
+
+.btn-learn-more:hover {
+    background: #47b2e4;
+    color: #fff;
+    text-decoration: none;
+}
+
+/* --- Responsive Updates for About Section --- */
+@media (max-width: 768px) {
+    .about-content {
+        flex-direction: column;
+    }
+    
+    .clients-slider {
+        justify-content: center;
+    }
+    
+    .client-logo {
+        width: 33.33%; /* 3 logos per row on smaller screens */
+    }
+}
+/* --- Why Us Section --- */
+.why-us {
+    padding: 60px 0;
+    background-color: #f3f5fa; /* Light greyish-blue background matching the image */
+}
+
+.why-us-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+}
+
+/* Left Column Styling */
+.why-us-text {
+    width: 55%;
+}
+
+.why-us-text h3 {
+    font-weight: 400;
+    font-size: 34px;
+    color: #37517e;
+    margin-bottom: 15px;
+}
+
+.why-us-text h3 strong {
+    font-weight: 700;
+}
+
+.why-us-text > p {
+    font-size: 15px;
+    color: #848484;
+    margin-bottom: 30px;
+}
+
+/* Accordion Styling (Using HTML5 Details/Summary) */
+.accordion-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+details {
+    background-color: #fff;
+    border-radius: 4px;
+    padding: 20px;
+    box-shadow: 0px 5px 25px rgba(0, 0, 0, 0.05); /* Soft shadow like the original */
+    transition: 0.3s;
+}
+
+/* Hide the default triangle marker on summary */
+summary::-webkit-details-marker {
+    display: none;
+}
+summary {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 500;
+    color: #343a40;
+    transition: 0.3s;
+}
+
+summary:hover {
+    color: #47b2e4;
+}
+
+/* Blue number styling */
+summary .num {
+    color: #47b2e4;
+    font-size: 18px;
+    font-weight: 600;
+    padding-right: 10px;
+}
+
+/* Chevron icon styling & positioning */
+summary .icon-down {
+    margin-left: auto; /* Pushes the icon to the far right */
+    transition: transform 0.3s ease;
+    font-size: 14px;
+    color: #848484;
+}
+
+summary:hover .icon-down {
+    color: #47b2e4;
+}
+
+/* Rotate the chevron when the details element is open */
+details[open] summary .icon-down {
+    transform: rotate(180deg);
+    color: #47b2e4;
+}
+
+/* Change summary text color when open */
+details[open] summary {
+    color: #47b2e4;
+}
+
+/* The paragraph text inside the open accordion */
+.accordion-body {
+    padding-top: 15px;
+}
+
+.accordion-body p {
+    margin: 0;
+    color: #444444;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+/* Right Column: Image Styling */
+.why-us-image {
+    width: 45%;
+    text-align: center;
+}
+
+.why-us-image img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* --- Responsive Layout --- */
+@media (max-width: 991px) {
+    .why-us-content {
+        flex-direction: column;
+    }
+    
+    .why-us-text, .why-us-image {
+        width: 100%;
+    }
+    
+    .why-us-image {
+        order: -1; /* Puts the image on top for mobile screens */
+        margin-bottom: 30px;
+    }
+}
+/* --- Skills Section --- */
+.skills {
+    padding: 60px 0;
+    background-color: #fff; /* White background */
+}
+
+.skills-layout {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+}
+
+/* Left Column: Image Styling */
+.skills-image {
+    width: 50%;
+}
+
+.skills-image img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* Right Column: Text & Skills Styling */
+.skills-content {
+    width: 50%;
+}
+
+.skills-content h3 {
+    font-weight: 700;
+    font-size: 32px;
+    color: #37517e;
+    margin-bottom: 15px;
+}
+
+.skills-content .fst-italic {
+    font-style: italic;
+    color: #848484;
+    margin-bottom: 30px;
+    line-height: 1.5;
+}
+
+/* Progress Bars */
+.skills-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.progress {
+    display: block;
+}
+
+.progress .skill {
+    padding: 0;
+    margin: 0 0 6px 0;
+    text-transform: uppercase;
+    display: block;
+    font-weight: 600;
+    font-size: 12px;
+    color: #37517e;
+    font-family: "Jost", sans-serif;
+}
+
+.progress .skill .val {
+    float: right;
+    font-style: normal;
+}
+
+.progress-bar-wrap {
+    background: #e8edf5; /* Light grey/blue track */
+    height: 10px;
+    width: 100%;
+}
+
+.progress-bar {
+    height: 10px;
+    background-color: #4668a2; /* Dark blue fill matching the theme */
+    /* Inline styles in the HTML control the actual width/progress */
+}
+
+/* --- Responsive Layout --- */
+@media (max-width: 991px) {
+    .skills-layout {
+        flex-direction: column;
+    }
+    
+    .skills-image, .skills-content {
+        width: 100%;
+    }
+    
+    .skills-content {
+        margin-top: 30px;
+    }
+}
+/* --- Services Section --- */
+.services {
+    padding: 60px 0;
+    background-color: #f3f5fa; /* Light grey background */
+}
+
+/* Specific styling for the subtitle text under the section title */
+.services .section-title p {
+    text-align: center;
+    margin-bottom: 40px;
+    color: #444444;
+    font-size: 15px;
+}
+
+/* CSS Grid for the 4-column layout */
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+}
+
+/* Service Card Styling */
+.icon-box {
+    background-color: #fff;
+    padding: 40px 30px;
+    transition: all ease-in-out 0.3s;
+    box-shadow: 0px 5px 90px 0px rgba(110, 123, 131, 0.05); /* Soft shadow */
+    border-radius: 4px;
+}
+
+.icon-box .icon {
+    margin-bottom: 15px;
+}
+
+.icon-box .icon i {
+    color: #47b2e4; /* Light blue accent */
+    font-size: 32px;
+    transition: 0.3s;
+}
+
+.icon-box h4 {
+    font-weight: 700;
+    margin-bottom: 15px;
+    font-size: 20px;
+}
+
+.icon-box h4 a {
+    color: #37517e;
+    transition: ease-in-out 0.3s;
+}
+
+.icon-box p {
+    line-height: 1.5;
+    font-size: 14px;
+    color: #444444;
+    margin-bottom: 0;
+}
+
+/* Hover Effects */
+.icon-box:hover {
+    transform: translateY(-10px); /* Lifts the card up slightly */
+    box-shadow: 0px 5px 90px 0px rgba(110, 123, 131, 0.15); /* Darkens the shadow */
+}
+
+.icon-box:hover h4 a {
+    color: #47b2e4; /* Title turns light blue on hover */
+}
+
+/* --- Responsive Layout --- */
+/* For tablets/smaller laptops: switch to 2 columns */
+@media (max-width: 991px) {
+    .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* For mobile phones: switch to 1 column */
+@media (max-width: 768px) {
+    .services-grid {
+        grid-template-columns: 1fr;
+    }
+}
+/* --- Work Process Section --- */
+.work-process {
+    padding: 60px 0;
+    background-color: #fff; /* White background */
+}
+
+/* Specific styling for the subtitle text under the section title */
+.work-process .section-title p {
+    text-align: center;
+    margin-bottom: 50px;
+    color: #444444;
+    font-size: 15px;
+}
+
+/* CSS Grid for the 3-column layout */
+.process-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+/* Card Wrapper Styling */
+.process-card {
+    background: #fff;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0px 0px 25px rgba(0, 0, 0, 0.08); /* Soft shadow for depth */
+    transition: 0.3s;
+}
+
+.process-card:hover {
+    box-shadow: 0px 0px 35px rgba(0, 0, 0, 0.15);
+    transform: translateY(-5px);
+}
+
+/* Card Image */
+.card-img {
+    width: 100%;
+}
+
+.card-img img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-bottom: 1px solid #f3f5fa; /* Slight separator */
+}
+
+/* Card Body & Overlapping Number */
+.card-body {
+    padding: 30px;
+    position: relative;
+}
+
+.step-num {
+    position: absolute;
+    top: -25px; /* Pulls the circle halfway up into the image area */
+    left: 25px;
+    width: 50px;
+    height: 50px;
+    background: #47b2e4; /* Light blue accent */
+    color: #fff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    font-weight: 700;
+    border: 4px solid #fff; /* Creates the "cutout" effect */
+}
+
+/* Text Formatting Inside Card */
+.card-body h4 {
+    color: #37517e;
+    font-size: 22px;
+    font-weight: 700;
+    margin-top: 10px; /* Space for the floating number */
+    margin-bottom: 15px;
+}
+
+.card-body p {
+    color: #444444;
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+/* Checkmark List */
+.process-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.process-list li {
+    font-size: 14px;
+    color: #444444;
+    display: flex;
+    align-items: center;
+}
+
+.process-list li i {
+    color: #47b2e4;
+    margin-right: 10px;
+    font-size: 16px;
+}
+
+/* --- Responsive Layout --- */
+/* Tablets */
+@media (max-width: 991px) {
+    .process-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Mobile Phones */
+@media (max-width: 768px) {
+    .process-grid {
+        grid-template-columns: 1fr;
+    }
+}
+/* --- Call To Action Section --- */
+.cta {
+    /* Uses a linear gradient to create the blue tint over the background image */
+    background: linear-gradient(rgba(40, 58, 90, 0.9), rgba(40, 58, 90, 0.9)), url("https://bootstrapmade.com/content/demo/Arsha/assets/img/cta-bg.jpg") fixed center center;
+    background-size: cover;
+    padding: 120px 0;
+}
+
+.cta-layout {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* Left Column: Text Styling */
+.cta-text {
+    color: #fff;
+    flex: 1; /* Takes up all available space pushing the button to the right */
+    padding-right: 40px;
+}
+
+.cta-text h3 {
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.cta-text p {
+    font-size: 16px;
+    margin-bottom: 0;
+    color: #fff;
+    line-height: 1.5;
+}
+
+/* Right Column: Button Container & Styling */
+.cta-btn-container {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+}
+
+.cta-btn {
+    font-family: "Jost", sans-serif;
+    font-weight: 500;
+    font-size: 16px;
+    letter-spacing: 1px;
+    display: inline-block;
+    padding: 12px 40px;
+    border-radius: 50px;
+    transition: 0.5s;
+    margin: 10px 0;
+    border: 2px solid #fff;
+    color: #fff;
+}
+
+/* Button Hover Effect */
+.cta-btn:hover {
+    background: #47b2e4; /* Fills in with the theme's light blue */
+    border-color: #47b2e4;
+    color: #fff;
+}
+
+/* --- Responsive Layout --- */
+@media (max-width: 991px) {
+    .cta-layout {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .cta-text {
+        padding-right: 0;
+        margin-bottom: 30px;
+    }
+    
+    .cta-btn-container {
+        justify-content: center;
+    }
+}
+/* --- Portfolio Section --- */
+.portfolio {
+    padding: 60px 0;
+    background-color: #fff; /* White background */
+}
+
+/* Portfolio Filters (The pill menu) */
+.portfolio-filters {
+    padding: 0;
+    margin: 0 auto 40px auto;
+    list-style: none;
+    text-align: center;
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+.portfolio-filters li {
+    cursor: pointer;
+    display: inline-block;
+    padding: 8px 20px;
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1;
+    color: #444444;
+    transition: all 0.3s ease-in-out;
+    border-radius: 50px;
+}
+
+.portfolio-filters li:hover, .portfolio-filters li.filter-active {
+    color: #fff;
+    background: #47b2e4; /* Light blue accent */
+}
+
+/* Portfolio Grid Layout */
+.portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+/* Individual Portfolio Card */
+.portfolio-item {
+    position: relative;
+    overflow: hidden;
+    border-radius: 4px;
+    background: #fff;
+}
+
+.portfolio-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.3s ease-in-out;
+}
+
+/* Slight zoom on the image when hovered */
+.portfolio-item:hover img {
+    transform: scale(1.1);
+}
+
+/* The hidden white information box at the bottom */
+.portfolio-info {
+    opacity: 0;
+    position: absolute;
+    bottom: -30px; /* Starts slightly below the container */
+    left: 0;
+    right: 0;
+    background: rgba(255, 255, 255, 0.95); /* Semi-transparent white */
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: all 0.3s ease-in-out;
+}
+
+/* Trigger the slide-up and fade-in on hover */
+.portfolio-item:hover .portfolio-info {
+    opacity: 1;
+    bottom: 0;
+}
+
+/* Info Box Text Styling */
+.info-text h4 {
+    font-size: 16px;
+    color: #37517e;
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.info-text p {
+    color: #848484;
+    font-size: 13px;
+    margin-bottom: 0;
+}
+
+/* Info Box Icons */
+.portfolio-links {
+    display: flex;
+    gap: 10px;
+}
+
+.portfolio-links a {
+    color: #37517e;
+    font-size: 18px;
+    transition: 0.3s;
+}
+
+.portfolio-links a:hover {
+    color: #47b2e4;
+}
+
+/* --- Responsive Layout --- */
+@media (max-width: 991px) {
+    .portfolio-grid {
+        grid-template-columns: repeat(2, 1fr); /* 2 columns on tablet */
+    }
+}
+
+@media (max-width: 768px) {
+    .portfolio-grid {
+        grid-template-columns: 1fr; /* 1 column on mobile */
+    }
+    
+    .portfolio-filters {
+        flex-wrap: wrap; /* Allows filters to wrap to a new line on small screens */
+    }
+}
+/* --- Team Section --- */
+.team {
+    padding: 60px 0;
+    background-color: #f3f5fa; /* Light grey background alternating from the white portfolio */
+}
+
+/* Specific styling for the subtitle text under the section title */
+.team .section-title p {
+    text-align: center;
+    margin-bottom: 50px;
+    color: #444444;
+    font-size: 15px;
+}
+
+/* CSS Grid for Layout */
+.team-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+}
+
+/* Individual Team Member Card */
+.team-member {
+    background: #fff;
+    box-shadow: 0px 5px 25px rgba(0, 0, 0, 0.05);
+    padding: 30px;
+    border-radius: 4px;
+    display: flex;
+    align-items: center; /* Vertically centers the image and text */
+    transition: 0.3s;
+}
+
+.team-member:hover {
+    transform: translateY(-5px); /* Gentle hover lift */
+}
+
+/* Profile Picture Styling */
+.member-img {
+    width: 140px;
+    height: 140px;
+    flex-shrink: 0; /* Prevents the image from squishing */
+    border-radius: 50%;
+    overflow: hidden;
+    margin-right: 30px;
+}
+
+.member-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Member Text Info */
+.member-info h4 {
+    font-weight: 700;
+    margin-bottom: 5px;
+    font-size: 20px;
+    color: #37517e;
+}
+
+/* Job Title / Role */
+.member-info span {
+    display: block;
+    font-size: 13px;
+    font-weight: 400;
+    color: #444444;
+    position: relative;
+    padding-bottom: 10px;
+    margin-bottom: 10px;
+}
+
+/* Creates the small horizontal divider line under the job title */
+.member-info span::after {
+    content: "";
+    position: absolute;
+    display: block;
+    width: 50px;
+    height: 1px;
+    background: #cbd6e9;
+    bottom: 0;
+    left: 0;
+}
+
+.member-info p {
+    margin: 0;
+    font-size: 14px;
+    color: #848484;
+}
+
+/* Social Icons */
+.social {
+    margin-top: 15px;
+    display: flex;
+    gap: 8px;
+}
+
+.social a {
+    transition: ease-in-out 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    width: 32px;
+    height: 32px;
+    background: #eff2f8; /* Light grey circle */
+    color: #37517e;
+}
+
+.social a:hover {
+    background: #47b2e4; /* Fills blue on hover */
+    color: #fff;
+}
+
+/* --- Responsive Layout --- */
+@media (max-width: 991px) {
+    .team-grid {
+        grid-template-columns: 1fr; /* Stacks to 1 column on tablets and below */
+    }
+}
+
+@media (max-width: 575px) {
+    .team-member {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .member-img {
+        margin-right: 0;
+        margin-bottom: 20px;
+    }
+    
+    .member-info span::after {
+        left: calc(50% - 25px); /* Centers the divider line on mobile */
+    }
+    
+    .social {
+        justify-content: center; /* Centers social icons on mobile */
+    }
+}
+/* --- Pricing Section --- */
+.pricing {
+    padding: 60px 0;
+    background-color: #fff; /* White background */
+}
+
+/* Subtitle under the main section heading */
+.pricing .section-title p {
+    text-align: center;
+    margin-bottom: 50px;
+    color: #444444;
+    font-size: 15px;
+}
+
+/* CSS Grid for the 3-column layout */
+.pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+/* General Box Styling */
+.pricing-card .box {
+    padding: 40px 20px;
+    background: #fff;
+    text-align: left;
+    box-shadow: 0px 0px 4px rgba(0, 0, 0, 0.12); /* Very light, crisp shadow */
+    border-radius: 5px;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Featured Box Styling (The middle card) */
+.pricing-card.featured .box {
+    border-top: 4px solid #47b2e4; /* The blue accent line at the top */
+    box-shadow: 0px 0px 25px rgba(0, 0, 0, 0.1); /* Slightly deeper shadow to make it pop */
+}
+
+/* Plan Title */
+.pricing-card h3 {
+    font-weight: 400;
+    margin-bottom: 15px;
+    font-size: 16px;
+    color: #37517e;
+}
+
+/* Price Formatting */
+.pricing-card h4 {
+    font-size: 42px;
+    color: #47b2e4;
+    font-weight: 400;
+    font-family: "Jost", sans-serif;
+    margin-bottom: 20px;
+}
+
+.pricing-card h4 sup {
+    font-size: 20px;
+    top: -15px;
+    left: -3px;
+    position: relative;
+}
+
+.pricing-card h4 span {
+    color: #bababa; /* Light grey for the "/ month" text */
+    font-size: 16px;
+    font-weight: 300;
+}
+
+/* Features List Formatting */
+.pricing-card ul {
+    padding: 0;
+    list-style: none;
+    color: #444444;
+    line-height: 20px;
+    font-size: 14px;
+    margin-bottom: 30px;
+}
+
+.pricing-card ul li {
+    padding-bottom: 16px;
+    display: flex;
+    align-items: flex-start;
+}
+
+/* Checkmark icons */
+.pricing-card ul i {
+    color: #28a745; /* Green color for positive ticks */
+    font-size: 16px;
+    padding-right: 10px;
+    margin-top: 2px;
+}
+
+/* Formatting for unavailable features (crossed out) */
+.pricing-card ul .na {
+    color: #ccc; 
+}
+
+.pricing-card ul .na i {
+    color: #ccc; /* Greys out the "X" icon */
+}
+
+.pricing-card ul .na span {
+    text-decoration: line-through; /* Crosses out the text */
+}
+
+/* Buttons */
+.btn-wrap {
+    padding: 15px 0 0 0;
+}
+
+.btn-buy {
+    display: inline-block;
+    padding: 10px 40px 12px 40px;
+    border-radius: 50px;
+    color: #47b2e4;
+    font-size: 14px;
+    font-weight: 500;
+    font-family: "Jost", sans-serif;
+    transition: 0.3s;
+    border: 1px solid #47b2e4;
+}
+
+/* Standard Button Hover */
+.btn-buy:hover {
+    background: #47b2e4;
+    color: #fff;
+}
+
+/* Featured Box Button Styling (Filled blue by default) */
+.featured .btn-buy {
+    background: #47b2e4;
+    color: #fff;
+}
+
+.featured .btn-buy:hover {
+    background: #23a3df; /* Slightly darker blue on hover */
+    border-color: #23a3df;
+}
+
+/* --- Responsive Layout --- */
+/* For smaller laptops/tablets, scale to 2 columns */
+@media (max-width: 991px) {
+    .pricing-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* For mobile phones, stack all cards in 1 column */
+@media (max-width: 768px) {
+    .pricing-grid {
+        grid-template-columns: 1fr;
+    }
+}
+/* --- Testimonials Section --- */
+.testimonials {
+    padding: 60px 0;
+    background-color: #f3f5fa; /* Light grey alternating background */
+}
+
+/* Subtitle under the main section heading */
+.testimonials .section-title p {
+    text-align: center;
+    margin-bottom: 50px;
+    color: #444444;
+    font-size: 15px;
+}
+
+/* Testimonial Item Layout */
+.testimonial-item {
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+/* Profile Image */
+.testimonial-item .testimonial-img {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    margin: 0 auto 15px auto;
+    object-fit: cover;
+    border: 6px solid #fff; /* Creates a white border ring */
+    box-shadow: 0px 2px 15px rgba(0, 0, 0, 0.1);
+}
+
+/* Name and Role */
+.testimonial-item h3 {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 5px;
+    color: #37517e;
+}
+
+.testimonial-item h4 {
+    font-size: 13px;
+    color: #848484;
+    font-weight: 400;
+    margin-bottom: 15px;
+}
+
+/* Star Ratings */
+.testimonial-item .stars {
+    color: #ffc107; /* Standard gold/yellow color */
+    margin-bottom: 15px;
+}
+
+.testimonial-item .stars i {
+    font-size: 14px;
+    margin: 0 2px;
+}
+
+/* Quote Text */
+.testimonial-item p {
+    font-style: italic;
+    color: #444444;
+    line-height: 1.6;
+    font-size: 15px;
+}
+
+/* Quotation Mark Icons */
+.testimonial-item .quote-icon-left,
+.testimonial-item .quote-icon-right {
+    color: #b3d1e6; /* Light faded blue */
+    font-size: 20px;
+    display: inline-block;
+}
+
+.testimonial-item .quote-icon-left {
+    margin-right: 5px;
+    transform: translateY(-5px); /* Adjusts vertical alignment */
+}
+
+.testimonial-item .quote-icon-right {
+    margin-left: 5px;
+    transform: translateY(5px); /* Adjusts vertical alignment */
+}
+
+/* Pagination Dots */
+.testimonial-pagination {
+    display: flex;
+    justify-content: center;
+    margin-top: 30px;
+}
+
+.testimonial-pagination .dot {
+    width: 12px;
+    height: 12px;
+    background-color: #d6e2ef; /* Inactive greyish-blue */
+    border-radius: 50%;
+    margin: 0 4px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.testimonial-pagination .dot.active,
+.testimonial-pagination .dot:hover {
+    background-color: #47b2e4; /* Active theme blue */
+}
+/* --- FAQ Section --- */
+.faq {
+    padding: 60px 0;
+    background-color: #f3f5fa; /* Light grey background */
+}
+
+/* Subtitle under the main section heading */
+.faq .section-title p {
+    text-align: center;
+    margin-bottom: 40px;
+    color: #444444;
+    font-size: 15px;
+    padding: 0 10%; /* Keeps the long paragraph from stretching too wide */
+}
+
+/* Container for the accordion items */
+.faq-list {
+    padding: 0 100px;
+}
+
+/* Individual Accordion Blocks */
+.faq-list details {
+    background: #fff;
+    padding: 20px;
+    border-radius: 4px;
+    margin-bottom: 15px;
+    box-shadow: 0px 5px 25px rgba(0, 0, 0, 0.05); /* Gentle shadow */
+    transition: 0.3s ease;
+}
+
+/* Hide default marker for Chrome/Safari */
+.faq-list summary::-webkit-details-marker {
+    display: none;
+}
+
+/* The clickable question row */
+.faq-list summary {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 500;
+    color: #343a40;
+    transition: 0.3s;
+}
+
+.faq-list summary:hover {
+    color: #47b2e4;
+}
+
+/* Hovering opens up the block slightly */
+.faq-list details:hover {
+    transform: translateY(-2px);
+}
+
+/* Left side question mark icon */
+.faq-list summary .icon-help {
+    color: #47b2e4;
+    font-size: 20px;
+    margin-right: 15px;
+}
+
+/* Right side chevron icon */
+.faq-list summary .icon-show {
+    margin-left: auto;
+    font-size: 14px;
+    color: #848484;
+    transition: transform 0.3s ease, color 0.3s ease;
+}
+
+.faq-list summary:hover .icon-show {
+    color: #47b2e4;
+}
+
+/* Styling changes when the accordion is OPEN */
+.faq-list details[open] summary {
+    color: #47b2e4; /* Changes text to blue */
+}
+
+.faq-list details[open] summary .icon-show {
+    transform: rotate(180deg); /* Flips the chevron upside down */
+    color: #47b2e4;
+}
+
+/* The answer paragraph inside the accordion */
+.faq-body p {
+    margin: 0;
+    padding-top: 15px;
+    color: #444444;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+/* --- Responsive Layout --- */
+@media (max-width: 991px) {
+    .faq-list {
+        padding: 0 30px; /* Reduces side padding on tablets */
+    }
+    
+    .faq .section-title p {
+        padding: 0 5%;
+    }
+}
+
+@media (max-width: 768px) {
+    .faq-list {
+        padding: 0; /* Removes extra side padding on mobile */
+    }
+    
+    .faq .section-title p {
+        padding: 0;
+    }
+    
+    .faq-list summary {
+        font-size: 15px;
+    }
+}
+/* --- Newsletter Section --- */
+.newsletter {
+    padding: 60px 0;
+    background-color: #fff; /* White outer background */
+}
+
+/* The light grey box containing the content */
+.newsletter-box {
+    background-color: #f3f5fa; /* Light grey */
+    padding: 50px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0px 5px 20px rgba(0, 0, 0, 0.03); /* Very subtle shadow */
+}
+
+/* Left Column Styling */
+.newsletter-content {
+    width: 60%;
+    padding-right: 40px;
+}
+
+.newsletter-content h3 {
+    color: #37517e;
+    font-size: 26px;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.newsletter-content p {
+    color: #444444;
+    font-size: 15px;
+    line-height: 1.6;
+    margin-bottom: 30px;
+}
+
+/* The Unified Form Input & Button */
+.newsletter-form {
+    display: flex;
+    width: 100%;
+    max-width: 500px; /* Prevents the input from stretching too far */
+}
+
+.newsletter-form input[type="email"] {
+    flex: 1; /* Takes up remaining space */
+    padding: 12px 20px;
+    border: 1px solid #ced4da; /* Light grey border */
+    border-right: none; /* Removes double border where button connects */
+    border-radius: 50px 0 0 50px; /* Rounded corners only on the left */
+    outline: none;
+    font-family: inherit;
+    font-size: 14px;
+    color: #444;
+}
+
+/* Input Focus State */
+.newsletter-form input[type="email"]:focus {
+    border-color: #47b2e4;
+}
+
+.newsletter-form input[type="submit"] {
+    padding: 12px 35px;
+    background: #47b2e4;
+    color: white;
+    border: none;
+    border-radius: 0 50px 50px 0; /* Rounded corners only on the right */
+    cursor: pointer;
+    font-family: inherit;
+    font-weight: 500;
+    font-size: 15px;
+    transition: 0.3s ease;
+}
+
+.newsletter-form input[type="submit"]:hover {
+    background: #23a3df; /* Slightly darker blue on hover */
+}
+
+/* Right Column Image Styling */
+.newsletter-image {
+    width: 35%;
+    text-align: center;
+}
+
+.newsletter-image img {
+    max-width: 100%;
+    height: auto;
+    max-height: 300px; /* Constrains the height so it fits nicely next to text */
+    object-fit: contain;
+}
+
+/* --- Responsive Layout --- */
+@media (max-width: 991px) {
+    .newsletter-box {
+        flex-direction: column;
+        text-align: center;
+        padding: 40px 20px;
+    }
+
+    .newsletter-content {
+        width: 100%;
+        padding-right: 0;
+        margin-bottom: 40px;
+    }
+
+    /* Centers the form on mobile */
+    .newsletter-form {
+        margin: 0 auto; 
+    }
+
+    .newsletter-image {
+        width: 80%; /* Adjusts image size for mobile screens */
+    }
+}
+/* --- Recent Blog Posts Section --- */
+.recent-blog-posts {
+    padding: 60px 0;
+    background-color: #f3f5fa; /* Light grey background */
+}
+
+/* Subtitle under the main section heading */
+.recent-blog-posts .section-title p {
+    text-align: center;
+    margin-bottom: 50px;
+    color: #444444;
+    font-size: 15px;
+}
+
+/* CSS Grid for the 3-column layout */
+.blog-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+/* Individual Blog Card Styling */
+.blog-card {
+    background: #fff;
+    box-shadow: 0px 4px 20px rgba(0, 0, 0, 0.05); /* Soft drop shadow */
+    border-radius: 5px;
+    overflow: hidden;
+    transition: 0.3s ease-in-out;
+}
+
+.blog-card:hover {
+    box-shadow: 0px 4px 25px rgba(0, 0, 0, 0.1); /* Slightly darker shadow on hover */
+    transform: translateY(-5px); /* Gentle lift effect */
+}
+
+/* Blog Image Container */
+.post-img {
+    position: relative;
+    overflow: hidden;
+}
+
+.post-img img {
+    width: 100%;
+    height: auto;
+    display: block;
+    transition: 0.3s ease-in-out;
+}
+
+/* Slight zoom effect on the image when hovering over the card */
+.blog-card:hover .post-img img {
+    transform: scale(1.1);
+}
+
+/* Date Badge overlapping the image */
+.post-date {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    background-color: #47b2e4; /* Theme blue */
+    color: #fff;
+    font-size: 12px;
+    text-transform: uppercase;
+    font-weight: 600;
+    padding: 6px 15px;
+    border-top-left-radius: 4px; /* Softens the inner corner */
+}
+
+/* Content Area inside the card */
+.post-content {
+    padding: 30px;
+}
+
+/* Post Title */
+.post-title {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 15px;
+    line-height: 1.4;
+}
+
+.post-title a {
+    color: #37517e; /* Theme dark blue */
+    transition: 0.3s;
+}
+
+.post-title a:hover {
+    color: #47b2e4; /* Theme light blue */
+}
+
+/* Meta Data (Author & Category) */
+.post-meta {
+    display: flex;
+    align-items: center;
+    font-size: 13px;
+    color: #777777;
+}
+
+.post-meta span {
+    display: flex;
+    align-items: center;
+}
+
+.post-meta i {
+    color: #47b2e4; /* Light blue icons */
+    margin-right: 6px;
+    font-size: 14px;
+}
+
+.meta-sep {
+    margin: 0 10px;
+    color: #cecece; /* Light grey separator */
+}
+
+/* --- Responsive Layout --- */
+/* Tablets / Small Laptops */
+@media (max-width: 991px) {
+    .blog-grid {
+        grid-template-columns: repeat(2, 1fr); /* Switches to 2 columns */
+    }
+}
+
+/* Mobile Phones */
+@media (max-width: 768px) {
+    .blog-grid {
+        grid-template-columns: 1fr; /* Stacks vertically in 1 column */
+    }
+}
+/* --- Contact Section --- */
+.contact {
+    padding: 60px 0;
+    background-color: #fff; /* White background */
+}
+
+/* Subtitle under the main section heading */
+.contact .section-title p {
+    text-align: center;
+    margin-bottom: 50px;
+    color: #444444;
+    font-size: 15px;
+}
+
+/* Flexbox Layout for the two columns */
+.contact-layout {
+    display: flex;
+    gap: 30px;
+}
+
+/* Left & Right Container Settings */
+.contact-info-wrap, .contact-form-wrap {
+    width: 50%;
+    background: #fff;
+    border-top: 3px solid #47b2e4; /* Top blue border */
+    border-bottom: 3px solid #47b2e4; /* Bottom blue border */
+    padding: 30px;
+    box-shadow: 0 0 24px 0 rgba(0, 0, 0, 0.1); /* Soft shadow around boxes */
+}
+
+/* --- Left Column: Info Styling --- */
+.info {
+    margin-bottom: 20px;
+}
+
+.info-item {
+    margin-bottom: 30px;
+    position: relative;
+    padding-left: 60px; /* Makes room for the absolute positioned icon */
+}
+
+.info-item i {
+    font-size: 20px;
+    color: #47b2e4;
+    float: left;
+    width: 44px;
+    height: 44px;
+    background: #e8ecf5;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50px;
+    transition: all 0.3s ease-in-out;
+    /* Absolute positioning places it in the padding area of the container */
+    position: absolute; 
+    left: 0;
+    top: 0;
+}
+
+/* Hover effect on icons */
+.info-item:hover i {
+    background: #47b2e4;
+    color: #fff;
+}
+
+.info-item h4 {
+    padding: 0 0 0 0;
+    font-size: 22px;
+    font-weight: 600;
+    margin-bottom: 5px;
+    color: #37517e;
+}
+
+.info-item p {
+    padding: 0;
+    margin-bottom: 0;
+    font-size: 14px;
+    color: #4b6b9d;
+}
+
+/* Map Container */
+.map-container {
+    width: 100%;
+}
+
+/* --- Right Column: Form Styling --- */
+.contact-form {
+    width: 100%;
+}
+
+.form-row {
+    display: flex;
+    gap: 20px; /* Space between Name and Email inputs */
+}
+
+/* Ensures Name and Email take equal width */
+.form-row .form-group {
+    width: 50%; 
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    padding-bottom: 8px;
+    display: block;
+    color: #444444;
+    font-size: 14px;
+}
+
+.form-control {
+    border-radius: 4px;
+    box-shadow: none;
+    font-size: 14px;
+    border: 1px solid #ced4da;
+    width: 100%;
+    padding: 10px 15px;
+    transition: 0.3s;
+    font-family: "Jost", sans-serif;
+}
+
+/* Input Focus State */
+.form-control:focus {
+    outline: none;
+    border-color: #47b2e4;
+}
+
+/* Submit Button Formatting */
+.text-center {
+    text-align: center;
+}
+
+.contact-form button[type="submit"] {
+    background: #47b2e4;
+    border: 0;
+    padding: 12px 34px;
+    color: #fff;
+    transition: 0.4s;
+    border-radius: 50px;
+    font-size: 15px;
+    font-family: "Jost", sans-serif;
+    font-weight: 500;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.contact-form button[type="submit"]:hover {
+    background: #209dd8;
+}
+
+/* --- Responsive Layout --- */
+@media (max-width: 991px) {
+    .contact-layout {
+        flex-direction: column; /* Stack columns on tablets */
+    }
+    
+    .contact-info-wrap, .contact-form-wrap {
+        width: 100%;
+    }
+}
+
+@media (max-width: 575px) {
+    .form-row {
+        flex-direction: column; /* Stack Name and Email inputs on phones */
+        gap: 0;
+    }
+    
+    .form-row .form-group {
+        width: 100%;
+    }
+}
+/* --- Footer Section --- */
+.footer {
+    background: #fff;
+    color: #444444;
+    font-size: 14px;
+}
+
+/* --- Top Footer (Newsletter) --- */
+.footer-newsletter {
+    padding: 50px 0;
+    background: #f3f5fa; /* Light grey background */
+    text-align: center;
+}
+
+.footer-newsletter h4 {
+    font-size: 24px;
+    margin: 0 0 20px 0;
+    font-weight: 600;
+    color: #37517e;
+}
+
+.footer-newsletter p {
+    font-size: 15px;
+    margin-bottom: 0;
+}
+
+/* Pill-shaped form container */
+.footer-newsletter-form {
+    max-width: 600px;
+    margin: 30px auto 0 auto;
+    display: flex;
+    background: #fff;
+    border-radius: 50px;
+    padding: 6px 8px; /* Inner padding to offset the button */
+    box-shadow: 0px 2px 15px rgba(0, 0, 0, 0.05);
+}
+
+.footer-newsletter-form input[type="email"] {
+    border: none;
+    padding: 10px 20px;
+    flex: 1;
+    outline: none;
+    border-radius: 50px;
+    font-family: inherit;
+    font-size: 14px;
+}
+
+.footer-newsletter-form input[type="submit"] {
+    border: none;
+    padding: 10px 30px;
+    border-radius: 50px;
+    background: #47b2e4;
+    color: #fff;
+    font-weight: 500;
+    font-family: inherit;
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.footer-newsletter-form input[type="submit"]:hover {
+    background: #23a3df;
+}
+
+/* --- Middle Footer (Links) --- */
+.footer-top {
+    padding: 60px 0 30px 0;
+    background: #fff;
+}
+
+.footer-grid {
+    display: grid;
+    /* Creates 4 columns. Columns 1 & 4 take up twice as much space as 2 & 3 */
+    grid-template-columns: 2fr 1fr 1fr 2fr; 
+    gap: 30px;
+}
+
+/* Column 1: Info */
+.footer-info h3 {
+    font-size: 26px;
+    margin: 0 0 20px 0;
+    font-weight: 700;
+    color: #37517e;
+    letter-spacing: 1px;
+}
+
+.footer-info p {
+    font-size: 14px;
+    line-height: 24px;
+    margin-bottom: 0;
+    color: #5e5e5e;
+}
+
+/* Columns 2 & 3: Lists */
+.footer-links h4, .footer-social h4 {
+    font-size: 16px;
+    font-weight: 700;
+    color: #37517e;
+    padding-bottom: 12px;
+    margin-bottom: 20px;
+}
+
+.footer-links ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.footer-links ul li {
+    padding: 10px 0;
+    display: flex;
+    align-items: center;
+}
+
+.footer-links ul li:first-child {
+    padding-top: 0;
+}
+
+.footer-links ul a {
+    color: #5e5e5e;
+    transition: 0.3s;
+    display: inline-block;
+    line-height: 1;
+}
+
+.footer-links ul a:hover {
+    color: #47b2e4;
+}
+
+.footer-links ul i {
+    padding-right: 8px;
+    color: #47b2e4;
+    font-size: 10px; /* Small chevron */
+}
+
+/* Column 4: Socials */
+.footer-social p {
+    font-size: 14px;
+    line-height: 24px;
+    color: #5e5e5e;
+    margin-bottom: 20px;
+}
+
+.social-links a {
+    font-size: 16px;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    background: #fff;
+    color: #444444;
+    line-height: 1;
+    margin-right: 8px;
+    border-radius: 50%;
+    width: 36px;
+    height: 36px;
+    transition: 0.3s;
+    border: 1px solid #ced4da; /* Grey border ring */
+}
+
+.social-links a:hover {
+    background: #47b2e4;
+    color: #fff;
+    border-color: #47b2e4;
+}
+
+/* --- Bottom Footer (Copyright) --- */
+.footer-bottom {
+    padding: 25px 0;
+    background: #f3f5fa;
+    border-top: 1px solid #e1e6f2; /* Top border separator */
+}
+
+.copyright-wrap {
+    text-align: center;
+    color: #444444;
+}
+
+.copyright-wrap .credits {
+    font-size: 13px;
+    padding-top: 8px;
+}
+
+.copyright-wrap .credits a {
+    color: #47b2e4;
+    transition: 0.3s;
+}
+
+.copyright-wrap .credits a:hover {
+    color: #37517e;
+}
+
+/* --- Responsive Layout --- */
+@media (max-width: 991px) {
+    .footer-grid {
+        grid-template-columns: repeat(2, 1fr); /* 2 columns on tablet */
+    }
+}
+
+@media (max-width: 768px) {
+    .footer-grid {
+        grid-template-columns: 1fr; /* 1 column on mobile */
+    }
+    
+    .footer-newsletter-form {
+        padding: 4px;
+    }
+    
+    .footer-newsletter-form input[type="submit"] {
+        padding: 10px 20px;
+    }
+}
